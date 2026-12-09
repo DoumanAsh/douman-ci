@@ -100,6 +100,10 @@ on:
         type: boolean
         default: false
         description: "Specifies whether to use OCI format for images"
+      pre_build_script:
+        required: false
+        type: string
+        description: "Specifies the script to run before build is done"
       post_build_script:
         required: false
         type: string
@@ -147,6 +151,12 @@ jobs:
           username: ${{ inputs.docker_user }}
           password: ${{ secrets.DOCKER_TOKEN }}
 
+      - name: Pre-build script
+        id: before_build
+        shell: sh
+        run: |
+          ${{ inputs.pre_build_script }}
+
       - name: Build container image
         id: build
         uses: redhat-actions/buildah-build@v3
@@ -160,7 +170,7 @@ jobs:
           image: ${{ inputs.image_name }}
           tags: ${{ inputs.default_tag }}
 
-      - name: Generate summary
+      - name: Post-build script & Generate summary
         id: build_done
         shell: sh
         run: |
