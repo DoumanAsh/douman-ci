@@ -1,7 +1,7 @@
 name: Release Rust binaries
 
 env:
-  CARG_AUDITABLE_VERSION: "0.7.7"
+  CARGO_AUDITABLE_VERSION: "0.7.8"
 
 on:
   workflow_call:
@@ -180,7 +180,7 @@ jobs:
             ./rustup-init.exe -y --profile minimal --default-toolchain stable
             echo ::add-path::%USERPROFILE%\.cargo\bin
         }
-        powershell -ExecutionPolicy Bypass -c "irm https://github.com/rust-secure-code/cargo-auditable/releases/download/v${{ env.CARG_AUDITABLE_VERSION }}/cargo-auditable-installer.ps1 | iex"
+        powershell -ExecutionPolicy Bypass -c "irm https://github.com/rust-secure-code/cargo-auditable/releases/download/v${{ env.CARGO_AUDITABLE_VERSION }}/cargo-auditable-installer.ps1 | iex"
         foreach ($TARGET in (-split $env:TARGETS)) {
           rustup target add $TARGET
         }
@@ -243,7 +243,7 @@ jobs:
              curl https://sh.rustup.rs -sSf | sh -s -- -y --profile minimal --default-toolchain stable
              echo ::add-path::$HOME/.cargo/bin
         fi
-        curl --proto '=https' --tlsv1.2 -LsSf https://github.com/rust-secure-code/cargo-auditable/releases/download/v${{ env.CARG_AUDITABLE_VERSION }}/cargo-auditable-installer.sh | sh
+        curl --proto '=https' --tlsv1.2 -LsSf https://github.com/rust-secure-code/cargo-auditable/releases/download/v${{ env.CARGO_AUDITABLE_VERSION }}/cargo-auditable-installer.sh | sh
         for TARGET in $TARGETS; do
           rustup target add $TARGET
         done
